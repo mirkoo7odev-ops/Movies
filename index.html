@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="Find your next movie night favorite." />
+    <title>Frame — Find your next favorite</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="/middle.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="Frame home">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          <span>frame<span class="brand-period">.</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="top-nav-link is-current" href="#collection">Discover</a>
+          <button class="top-watchlist" type="button" aria-label="Show watchlist">
+            <span aria-hidden="true">♡</span>
+            <span>Watchlist</span>
+            <span class="top-watchlist-count">0</span>
+          </button>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <div class="library-count" aria-live="polite">
+            <span class="count-dot" aria-hidden="true"></span>
+            <span><strong class="result">0</strong> films</span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          A LITTLE LESS SCROLLING, A LOT MORE CINEMA
+        </p>
+        <h1 id="page-title">
+          Find your next<br />
+          <span>favorite story.</span>
+        </h1>
+        <p class="intro-copy">
+          A hand-picked corner of the movie universe. Find the one that feels
+          right tonight.
+        </p>
+      </section>
+
+      <section class="spotlight" aria-labelledby="spotlight-title">
+        <div class="spotlight-backdrop" aria-hidden="true"></div>
+        <div class="spotlight-grain" aria-hidden="true"></div>
+        <div class="spotlight-content">
+          <p class="spotlight-kicker">
+            <span class="spotlight-star" aria-hidden="true">✳</span>
+            FRAME SELECTS
+            <span class="kicker-divider">/</span>
+            TONIGHT'S FEATURE
+          </p>
+          <h2 class="spotlight-title" id="spotlight-title">
+            A story worth staying in for.
+          </h2>
+          <div class="spotlight-meta">
+            <span class="spotlight-year"></span>
+            <span class="meta-separator" aria-hidden="true"></span>
+            <span class="spotlight-genres"></span>
+          </div>
+          <p class="spotlight-overview"></p>
+          <div class="spotlight-actions">
+            <button class="spotlight-save" type="button" aria-pressed="false">
+              <span class="spotlight-save-icon" aria-hidden="true">♡</span>
+              <span class="spotlight-save-label">Add to watchlist</span>
+            </button>
+            <a class="spotlight-browse" href="#collection">
+              Explore the collection <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="spotlight-art-wrap" aria-hidden="true">
+          <div class="spotlight-art-glow"></div>
+          <img class="spotlight-art" alt="" />
+        </div>
+        <div class="spotlight-index" aria-hidden="true">
+          <span>01</span>
+          <i></i>
+          <span>TONIGHT'S PICK</span>
+        </div>
+      </section>
+
+      <section class="mood-picker" aria-labelledby="mood-title">
+        <div class="mood-heading">
+          <div>
+            <p class="section-overline">A LITTLE HELP CHOOSING</p>
+            <h2 id="mood-title">What sounds good tonight?</h2>
+            <p>Pick a feeling. We’ll find one film to match.</p>
+          </div>
+          <span class="mood-sparkle" aria-hidden="true">✳</span>
+        </div>
+        <div class="mood-options" role="group" aria-label="Choose a movie mood">
+          <button
+            class="mood-option"
+            type="button"
+            data-mood="laugh"
+            aria-pressed="false"
+          >
+            <span class="mood-emoji" aria-hidden="true">☀</span>
+            <span class="mood-option-title">Make me laugh</span>
+            <span class="mood-option-hint">Comedy · family</span>
+          </button>
+          <button
+            class="mood-option"
+            type="button"
+            data-mood="adventure"
+            aria-pressed="false"
+          >
+            <span class="mood-emoji" aria-hidden="true">↗</span>
+            <span class="mood-option-title">Take me somewhere</span>
+            <span class="mood-option-hint">Adventure · fantasy</span>
+          </button>
+          <button
+            class="mood-option"
+            type="button"
+            data-mood="thrill"
+            aria-pressed="false"
+          >
+            <span class="mood-emoji" aria-hidden="true">☾</span>
+            <span class="mood-option-title">Keep me guessing</span>
+            <span class="mood-option-hint">Mystery · suspense</span>
+          </button>
+          <button
+            class="mood-option"
+            type="button"
+            data-mood="heart"
+            aria-pressed="false"
+          >
+            <span class="mood-emoji" aria-hidden="true">♡</span>
+            <span class="mood-option-title">Warm my heart</span>
+            <span class="mood-option-hint">Drama · romance</span>
+          </button>
+        </div>
+        <div class="mood-result" aria-live="polite" aria-atomic="true" hidden></div>
+      </section>
+
+      <section class="catalog" aria-label="Movie collection">
+        <div class="collection-heading" id="collection">
+          <div>
+            <p class="section-overline">THE FRAME LIBRARY</p>
+            <h2>Find your feeling.</h2>
+          </div>
+          <p class="collection-note">A good story is always a good idea.</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-box" for="movie-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
+            <input
+              id="movie-search"
+              type="search"
+              placeholder="Search titles or stories..."
+              autocomplete="off"
+            />
+            <kbd>/</kbd>
+          </label>
+          <div class="toolbar-actions">
+            <label class="sort-control" for="movie-sort">
+              <span>Sort</span>
+              <select id="movie-sort" aria-label="Sort movies">
+                <option value="featured">Featured</option>
+                <option value="title">Title A–Z</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
+            <button class="saved-toggle" type="button" aria-pressed="false">
+              <span aria-hidden="true">♡</span> Watchlist <span class="saved-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <p class="filter-label">EXPLORE BY GENRE</p>
+          <div class="genre-filters" aria-label="Filter by genre"></div>
+        </div>
+
+        <div class="results-heading">
+          <h2>All films</h2>
+          <p class="visible-count" aria-live="polite"></p>
+        </div>
+        <div class="list" aria-live="polite"></div>
+        <div class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h3>No films found</h3>
+          <p>Try another search or clear your filters to see the full collection.</p>
+          <button class="reset-button" type="button">Clear filters</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-mark">frame.</span>
+      <span>Made for the love of a good story.</span>
+    </footer>
+
+    <dialog
+      class="movie-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-overview"
+    >
+      <div class="dialog-panel">
+        <button
+          class="dialog-close"
+          type="button"
+          aria-label="Close movie details"
+          autofocus
+        >
+          ×
+        </button>
+        <div class="dialog-layout">
+          <div class="dialog-poster-wrap">
+            <img class="dialog-poster" alt="" />
+            <span class="dialog-poster-fallback" hidden></span>
+          </div>
+          <div class="dialog-copy">
+            <p class="section-overline">INSIDE THE STORY</p>
+            <h2 id="dialog-title"></h2>
+            <div class="dialog-meta">
+              <span class="dialog-year"></span>
+            </div>
+            <div class="dialog-genres"></div>
+            <p class="dialog-overview" id="dialog-overview"></p>
+            <button class="dialog-save" type="button" aria-pressed="false">
+              <span class="dialog-save-icon" aria-hidden="true">♡</span>
+              <span class="dialog-save-label">Save to watchlist</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/movies/movies/js/movies.js"></script>
+    <script src="/main.js"></script>
+  </body>
+</html>
